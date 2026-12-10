@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b12" />
+    <title>Neon Protocol — AI Arena</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="game-shell">
+      <div id="viewport"></div>
+      <div id="vignette"></div>
+      <div id="damage-flash"></div>
+
+      <section id="menu" class="overlay">
+        <div class="menu-card">
+          <div class="eyebrow"><span class="live-dot"></span> COMBAT SIMULATION // 07</div>
+          <h1>NEON<br /><span>PROTOCOL</span></h1>
+          <p class="menu-copy">No squad. No second chances.<br />Just you against the arena's best.</p>
+          <div class="mode-row"><span>FREE-FOR-ALL</span><span>04 AI OPERATORS</span><span>FIRST TO 10</span></div>
+          <button id="start-button"><span>DEPLOY</span><b>↗</b></button>
+          <p class="controls-hint">WASD MOVE <i>·</i> MOUSE AIM <i>·</i> CLICK FIRE <i>·</i> SHIFT SPRINT <i>·</i> SPACE JUMP <i>·</i> R RELOAD <i>·</i> F DASH</p>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="overlay hidden">
+        <div class="small-card">
+          <div class="eyebrow">SIMULATION PAUSED</div>
+          <h2>TAKE A BREATH.</h2>
+          <p>Click to jump back into the fight.</p>
+          <button id="resume-button"><span>RESUME</span><b>↗</b></button>
+        </div>
+      </section>
+
+      <section id="result-screen" class="overlay hidden">
+        <div class="small-card">
+          <div class="eyebrow" id="result-label">MATCH COMPLETE</div>
+          <h2 id="result-title">VICTORY.</h2>
+          <p id="result-copy"></p>
+          <button id="again-button"><span>RUN IT BACK</span><b>↗</b></button>
+        </div>
+      </section>
+
+      <div id="hud" class="hidden">
+        <header class="topbar">
+          <div class="brand">NP<span> / </span>ARENA</div>
+          <div class="match-info"><span class="live-dot"></span><span>LIVE MATCH</span><b id="timer">02:00</b></div>
+          <div class="top-right"><span>FIRST TO 10</span><button id="pause-button" aria-label="Pause">Ⅱ</button></div>
+        </header>
+
+        <aside class="scoreboard">
+          <div class="score-head"><span>OPERATOR</span><span>K</span></div>
+          <div id="score-list"></div>
+        </aside>
+
+        <div id="hit-marker">+</div>
+        <div id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+        <div id="toast"></div>
+
+        <footer class="bottom-hud">
+          <div class="health-block">
+            <div class="stat-label">VITALS <span id="health-number">100</span></div>
+            <div class="bar"><i id="health-fill"></i></div>
+          </div>
+          <div class="ammo-block">
+            <div class="ammo-count"><span id="ammo-current">24</span><small>/ <span id="ammo-reserve">120</span></small></div>
+            <div class="weapon-label">VX-9 <span>·</span> BURST RIFLE</div>
+          </div>
+          <div class="ability-block">
+            <div class="ability-key">F</div><div><div class="stat-label">PHASE DASH</div><div class="bar"><i id="dash-fill"></i></div></div>
+          </div>
+        </footer>
+        <div id="reload-label" class="hidden">RELOADING</div>
+        <div id="kill-feed"></div>
+      </div>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
